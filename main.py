@@ -20,8 +20,9 @@ def s(c):
   else:e.append(n)
  return {'reply':r,'remember':e}
 o=os.environ.get('MAKEFUN_OUTPUT_DIR','/output')
+i=os.environ.get('MAKEFUN_INPUT_DIR','/input')
 os.makedirs(o,exist_ok=True)
-for f in os.listdir('/input'):
+for f in os.listdir(i):
  if f.endswith('.in'):
-  a=s(json.load(open('/input/'+f,encoding='utf-8')))
+  a=s(json.load(open(i+'/'+f,encoding='utf-8')))
   open(o+'/'+f[:-3]+'.out','w',encoding='utf-8').write(json.dumps(a,ensure_ascii=False)+'\n')
